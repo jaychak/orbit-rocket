@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\punar\\\\OneDrive\\\\Documents\\\\code\\\\orbit-rocket\\\\notes\\\\slidesmarkdown\\\\images\\\\\" | Where-Object { $_.Name -match \"ssi|stanford|redshift|rocket\" -or $_.Name -match \"SSI|Stanford|Redshift\" } | Select-Object Name)",
+      "PowerShell(cmd /c \"dir /b /s C:\\\\Users\\\\punar\\\\OneDrive\\\\Documents\\\\code\\\\orbit-rocket\\\\notes\\\\slidesmarkdown\\\\images\\\\ 2>&1 | head -30\")",
+      "Bash(cmd /c \"node generate.js 2>&1\")",
+      "Bash(node generate.js)",
+      "Bash(node \"C:\\\\Users\\\\punar\\\\AppData\\\\Roaming\\\\Claude\\\\local-agent-mode-sessions\\\\skills-plugin\\\\e6fc2bd5-4b5e-4a07-b7ed-12ed9114bc1b\\\\68cd506b-90b0-4cff-83e6-141cdeed672f\\\\skills\\\\pptx\\\\scripts\\\\office\\\\soffice.py\" --headless --convert-to pdf orbit-rocket.pptx)",
+      "Bash(python \"C:\\\\Users\\\\punar\\\\AppData\\\\Roaming\\\\Claude\\\\local-agent-mode-sessions\\\\skills-plugin\\\\e6fc2bd5-4b5e-4a07-b7ed-12ed9114bc1b\\\\68cd506b-90b0-4cff-83e6-141cdeed672f\\\\skills\\\\pptx\\\\scripts\\\\office\\\\soffice.py\" --headless --convert-to pdf \"C:\\\\Users\\\\punar\\\\OneDrive\\\\Documents\\\\code\\\\orbit-rocket\\\\slideshow\\\\orbit-rocket.pptx\")",
+      "Bash(where soffice *)",
+      "Bash(where libreoffice *)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Program Files \\(x86\\)/**)",
+      "Bash(python -m pip install pywin32 --quiet)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\punar\\\\OneDrive\\\\Documents\\\\code\\\\orbit-rocket\" -Recurse -Force)",
+      "Bash(Select-Object FullName, PSIsContainer)",
+      "Bash(Sort-Object FullName)",
+      "Bash(Format-Table -AutoSize)"
+    ]
+  }
+}

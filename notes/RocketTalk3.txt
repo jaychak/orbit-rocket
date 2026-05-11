@@ -1,0 +1,566 @@
+Rocket Talk 3
+--------------
+3rd May 2026
+-
+-
+-Looking to fill out Slide 5: Solid vs Liquid: Grenades vs Plumbing
+-
+-I will be doing some pictures and sub-slides from here, about 
+-What it takes to fly a hobby rocket from the California desert...
+---------
+-Use these videos for showing active control using fins on the rocket base
+-And also for showing what footage from a hobby rocket looks like
+-Building a Guided Rocket to Hit Mach 3: https://youtu.be/tcqzLW3iI-s?si=bQ0we0zQ6m4cNnN4
+-
+-Building a Supersonic Rocket Guidance System: https://youtu.be/yNs5Rpij8yg?si=TZ5qQVb88epOz6Wd
+----------
+Turbopumps
+-Main references:
+1. 16.512, Rocket Propulsion Prof. Manuel Martinez-Sanchez Lecture 26: Turbopumps 
+[https://ocw.mit.edu/courses/16-512-rocket-propulsion-fall-2005/b1f6e25184cb98de9c147c9b4aabbd63_lecture_26.pdf, stored in docs/]
+-
+2. Design and Analysis of a High Speed, High Pressure Peroxide/RP-1 Turbopump 
+[https://cfturbo.com/fileadmin/content/down/publications/students/2014-07-Murray-Steiner-Neal-Hunt-High-Speed-High-Pressure-Turbopump.pdf, stored in docs/]
+-----
+-Starting with Abstract of 2 [Design and Analysis of a High Speed, High Pressure Peroxide/RP-1 Turbopump]...
+-
+-Single shaft, radial turbine, centrigual impeller turbopump
+-Designed to deliver high-pressure hydrogen peroxide and RP1
+-to a compact 5,000 lb_f (pound-feet) rocket engine
+-Turbopump is extraordinarily small and fast
+-Fitting within a 150 inch^3 envelope
+-Spinning at 90K RPM
+-Delivering propellants at pressures close to 6000 psig
+-
+-----
+-Moving onto Summary of 1 [16.512, Rocket Propulsion]...
+
+-Focuses on design, performance metrics, physical limitations of turbo pumps
+-Specifically centrifugal and axial types
+-Used in rocket pressurization cycles
+-
+-Fundamental Pump Selection and Design
+-Centrifugal vs Axial: Most existing rockets utilize centrifugal turbopumps
+because they deliver a higher pressure rise (Delta P) per stage
+-Compared to Axial flow pumps with only slightly lower efficiency
+-
+-Case for Axial: Axial pumps are typically only used when multistaging is necessary
+-Which often occurs with liquid hydrogen (LH2) due to its low density
+-
+-Optimization Goals: Designers aim to maximize operating speed to reduce pump size and weight
+-However, speed is limited by cavitation at inlet, centrifugal stresses and bearing/seal limits
+-
+-Performance Metrics: Head and Coefficients
+-Instead of pressure rise, performance is commonly expressed as Head rise (H),
+-representing height a fluid could be raised with ideal work done by the pump
+-Head Coefficient (psi): Non-dimensional quantity relating head rise to the peripherical speed of the impeller
+-Flow Coefficient (phi_2): Relates the volume flow rate to the impeller's geometry and speed
+-Specific Speed (n_s) and Diameter (d_s): These non-dimensional parameters are used to construct maps (like the Ns-Ds) to identify the most efficient pump type for a specific application
+-
+-Operational Stability and Throttling
+-Instability Risks: If a pump is designed with forward-leaning blades, the pressure rise increases with flow rate, creating a positive slope that causes system instabilities and 'runaway' situations
+-
+-Throttling Limits: The stable throttling range is defined by the point of max head; 
+operating below this point is unstable
+-Axial designs are more restricted in this regard
+-And are usually limited to applications requiring very little throttling
+--------
+-Cavitation - The Primary Constraint
+-
+-Cavitation occurs at the pump inlet where pressure is lowest, leading to degrading performance and HW damage
+-NPSH and Inducers: To suppress cavitation, inducer stages are often used at the inlet to increase pressure before the fluid reaches the main impeller
+-Thoma Parameter (sigma): This parameter helps predict cavitation risk
+-Empirical evidence suggests sigma should be > 1 for LH2, > 2 for LOX and > 3 for water/storable propellants
+-
+-Managing Limits: If the required speed exceeds cavitation limits, designers must either increase tank pressure or use low-pressure booster pumps, as seen in the Space Shuttle Main Engine (SSME)
+-
+-Case Study: SSME High-Pressure Pumps:
+Feature                      Hydrogen Pump               Oxygen Pump
+Pressure Rise (Delta P)      1.38e7 N/m^2 (per stage)    3.3e7 N/m^2
+Head (H)                     20,000 m                    2,930 m
+Operating Speed (omega)      3,674 rad/sec               3,246 rad/sec
+Efficiency (eta)             0.8                         0.8
+-------------------------
+-Now back to summary of 
+2 [Design and Analysis of a High Speed, High Pressure Peroxide/RP-1 Turbopump]
+-
+-Paper details the design and analysis of a compact, high speed turbopump developed at Purdue university for a 5,000 lb_f rocket engine using 90% hydrogen peroxide (H2o2) and RP-1 propellants
+-
+-Project Objectives and Performance
+-Mission Profile: Turbopump was designed to support a micro-sat launch mission
+-Requiring high pressure lightweight construction, cost effectiveness
+-Key specs: Unit spins at 90,000 RPM and delivers propellants at pressures near 6000 psig, all while fitting within a tiny 150 in^3 envelope
+-Performance Benchmark: Compared to the Bristol-Siddeley 605 heritage engine, this design achieved a 50% greater thrust to weight ratio
+-[The Bristol was a British take fighter jet take off assist rocket engine of the 60s, using hydrogen peroxide and kerosene propellant]
+-
+-Turbopump Configuration:
+-Single shaft design: System uses a single shaft connecting two single-stage centrifugal pumps - one for fuel, one for oxidizer - to a radial turbine
+-Arrangement - Components are set in a cold/cold/hot configuration (fuel pump/oxidizer pump/turbine)
+-Inlet Systems: Fuel pump uses a vaned elbow axial inlet to maintain axial flow, while the oxidizer pump uses a vaneless radial inlet
+-
+-Design and Analysis Methodology
+-Team used an iterative 'multi-fidelity approach to validate design
+-1D tools: Initial sizing and optimization performed using MSFT Excel based codes
+-2D/3D modeling: Design refinement was conducted in CFturbo and SolidWorks
+-XLRotor was used for rotordynamic and vibrational stress analysis
+--
+High Fidelity Validation: Final validation utilized 3D CFD (ANSYS CFX) for fluid dynamics and FEA (ANSYS Mechanical/NX Nastran) for structural and thermal integrity
+-
+-Cavitation and Inducer Design
+-Inducer Necessity: Because of the extremely high 90,000 RPM shaft speed, inducers were critical to increase available Net Positive Suction Head (NPSH) and prevent cavitation in the main impellers
+-
+-Design Constraints: Max tank pressure of 50 psig was required to minimize tank weight, necessitating highly efficient inducer performance
+-
+-Analysis Results: CFD simulations using the Rayleigh-Plesset cavitation model showed the fuel inducer produced almost no cavitation 
+-While the oxidizer inducer (constrained by its central position) produced moderate cavitation
+-
+-Advanced Manufacturing and Materials
+-Additive Manufacturing: Direct Metal Laser Sintering (DMLS) was identified as the primary to accommodate complex internal features and reduce costs
+-Material Selection:
+-Pumps: 17-4 PH or 300-series stainless steel for compatibility and strength
+-Turbine: Nimonic 90 for the impeller to withstand high temperatures, with Inconel 718 for the case
+-Shaft: High Strength Inconel 625
+-
+-Experimental Validation:
+-Dedicated test rig was designed to perform 'cold flow' testing with water
+-Rig uses high-speed video to visually investigate cavitation in the inducers and verify 1D and CFD predictive models
+------------------------------------------------
+Why Turbopumps are Rocket Science
+---------------------------------
+-
+-The Core Problem
+-The rocket engine needs an enormous amount of propellant delivered into the combustion chamber at extremely high pressure
+-
+-For an example Purdue university peroxide/RP1 rocket engine turbopump
+(images/turbopump/turbopumpDesign.png, images/turbopump/turbopumpCrossSection.png)
+-
+-Turbopump spins at 90,000 RPM
+-Delivers propellants near 6000 psi (413 bar / atmospheres)
+-Entire assembly fits in a package roughly the size of a loaf of bread
+-Powers a rocket producing ~5,000 pounds of thrust (22 kN - abut two small cars lifted vertically against Earth gravity)
+-
+-Generating 22 kN of thrust from a pump the size of a 5-liter container demonstrates the extreme power-to-weight ratio of turbomachinery
+-If this pump is moving Peroxide and RP-1 at those pressures, it is likely processing several megawatts of fluid power in a package you could carry in one hand
+
+-Simplest Analogy:
+-A turbopump is like running a Formula-1 turbocharger, a jet engine, and a fire hose- all at the same time, while the machine is trying to tear itself apart
+-
+-Why Not Just Use High Pressure Tanks?
+-You could push fuel using very heavy pressure vessels.
+-But rockets are brutally mass sensitive.
+-If tanks are heavy:
+-less payload
+-less fuel
+-less orbit capability
+-
+-So rockets use:
+-lightweight low-pressure tanks
+-plus a tiny ultra-powerful pump
+-
+-The turbopump becomes the “heart” of the rocket engine
+-
+-Why It Is So Difficult?
+-The turbopump combines almost every branch of engineering into one machine:
+
+Problem	          Why it is hard
+Fluid Dynamics    Liquids moving at enormous speeds
+
+----------
+9 May 2026
+
+Indian Aerospace:
+
+The ISRO Story
+
+-Nehru believed India could not remain dependent on foreign tech and pushed for a modern scientific nation
+-At the same time, Homi Bhabha was building an advanced research eco-system in nuclear science and engineering
+-Into this environment stepped visionary Vikram Sarabhai - who proposed something radical for a poor developing nation in the 60s
+-'India should invest in space - not for prestige, but to solve real problems for millions of people'
+-
+-Sarabhai's Vision:
+-Instead of competing in the Cold War 'space race', Sarabhai believed satellites could help India with:
+-Communications
+-Weather forecasting
+-Remote sensing
+-Agriculture
+-Education and Disaster Management
+-
+-This development-first philosophy became the DNA of ISRO
+--
+-Early Days...
+-Picked Thumba, a small fishing village in Kerala as the first launching station because it is near the magnetic equator, perfect for atmospheric research
+[There are some geophysical phenomena unique to the magnetic equator. One of them is the equatorial electrojet, an electric current system at heights of around 110 km directly over the magnetic equator. It would be convenient, Sarabhai argued, for the world’s scientific community to explore the electrojet and its associated processes if a sounding rocket range could be established in Thumba]
+-
+-No facilities, so used the St. Mary Magdalene Church as the workshop + office
+-Bishop's house was office, prayer hall became the lab where India's first engineers, including a young Abdul Kalam assembled rockets
+-Equipment was famously transported via bicycles and bullock carts
+-'63: First launches were American-made Nike-Apache 'sounding rockets'
+-These were solid fueled rockets
+-Meant to take measurements of the upper atmosphere and ionosphere, rather than carry satellites into orbit
+-
+-images/magdaleneChurchExterior.png -> India's space program has the unique distinction of being born in a place of worship, the St Mary Magdalene Church
+-
+-images/magdaleneChurchKalam.png -> image of Aravamudan (in vest) and A.P.J. Abdul Kalam preparing a payload on one of the Nike-Apache sounding rockets inside the church building in Thumba, Kerala (1964).
+
+-images/thumbaLaunchpad.png -> image of one of the sounding rockets taking off from the beach at Thumba
+-
+-images/rocketNoseConeBicycle.png -> image of ISRO scientists carrying a rocket nose cone on a bicycle
+-
+-Main assembly area of church was partitioned into cubicles, with pigeons in the rafters - very much a startup vibe
+-Foreign-trained Indian scientists and engineers with PhDs came back to work here, arrived here, with families in tow
+-All buildings were few metres from the seashore, dotted with 100s of coconut trees
+-One could walk out of the office right onto the beach for fresh air 
+-
+-On 21 November 1963, a sounding rocket took off from the shores of Thumba
+-Thus was born the Thumba Equatorial Rocket Launching Station (TERLS).The birth of TERLS was the result of international cooperation. 
+-The sounding rocket (Nike-Apache) and some tracking equipment came from the US 
+-The sodium vapour payload came from France. 
+-The Soviet Union chipped in with the MINSK computer, a vibration table, a helicopter and a boat. 
+-
+-images/nikeApacheSoundingRocketThumba.png -> Assembled Nike-Apache sounding rocket at Thumna
+-
+-Sarabhai created ISRO on 15 August 1969, which marked the 22nd anniversary of India’s independence. 
+-He flagged off the development of India’s first satellite launch vehicle
+-completed all the formalities for an agreement with the Soviet Union for the launch of India’s first satellite (Aryabhata)
+-started building a launch complex on the east coast of India (Sriharikota)
+-saw the launch of India’s first sounding rocket (a tiny thing that weighed less than 7 kg)
+-took over the reins of the Atomic Energy Commission following the death of Bhabha in a plane crash
+-drew the road map for ISRO to be followed during the decade 1970-80 and then died in his sleep on December 30, 1971. He was just 52. He bequeathed the space programme to the nation.
+-
+-Displaying full trust in people working under Sarabhai gave them complete freedom to do what they wanted to do in their domain. 
+-The result was: several groups were working on sounding rocket designs
+-at least two groups were working on the development of solid propellants
+-others on fibre-reinforced plastics, pyro-systems and so on. 
+-For example, there was a surfeit of at least 15 different types of sounding rocket designs on which people were working. 
+-From this “technological melting pot” grew a set of professionals who are now considered veterans of ISRO. 
+-In time, they delivered the goods, redeeming the faith that Sarabbai had reposed in them.
+-----------------------
+-The SLV Era (1970s)
+-India's First Satellite Launch Vehicle
+-After Sarabhai's death in '71, leadership passed to
+-Satish Dhawan
+-And a younger generation including Kalam
+-
+-A young Kalam was placed in charge of 
+-The SLV3
+-This was India's first attempt at building an orbital rocket
+-
+-images/slv3Rohini.png -> Image of SLV3 E1 and the indigenous Rohini satellite
+-
+-
+-The SLV:
+-22m tall
+-17 tonnes weight
+-4-stage rocket
+-Entirely solid fueled
+-Designed to place a small satellite into Low Earth Orbit (LEO)
+-
+-SLV-3 E1: Aug 10, 1979.
+
+-India's first space rocket, SLV-3 took off from a secluded island off the Andhra coast amid spirited applause
+-Three hundred and seventeen seconds later, it plunged into the Bay of Bengal for a premature splash-down.
+
+-The test flight originally scheduled for the latter part of the year took place exactly 10 days before the crucial vote of confidence on August 20.
+-Perhaps timed to add prestige to the Charan Singh Government just as Pokaran and Aryabhatta had done earlier for Mrs Gandhi?
+
+-It was a clear morning in Sriharikota islandon August 10. 
+-Top scientists including Indian Scientific Research Organisation (ISRO) Chairman Prof Satish Dhawan
+-climbed down into a concrete bunker, equipped with closed circuit TV, to watch the launching of SLV-3.
+
+-The four-stage launch vehicle carrying a payload of 40 kg named the Rohini satellite, stood as tall as a seven-storey building and weighed 17 tonne.
+
+-Failure: SLV-3 had a beautiful lift-off at 7.48 a.m. as it left behind a thick trail of vapour. 
+-For 68 seconds, the vehicle soared along the predicted course to a height of 23 km. -Then came the fatal malfunction in the second stage control system.
+-The SLV-3 began a rotating and twisting climb to an altitude of 50 km against the programmed altitude of 72 km at the end of stage-2.
+
+-The burn out of the third stage rocket took place at 165 seconds
+-but the spin up and ignition of the stage-4 and injection of payload into orbit could not take place
+-as the SLV-3 plummeted to a watery deathbed.
+
+
+-The preliminary post-mortem on the SLV-3 showed that apart from the malfunctioning of one of the components in the second stage
+-the 34 subsystems out of a total of.44 per-formed normally.
+
+-Indigenous: SLV-3 was the culmination of a decade of research
+-and a Rs 20 crore investment programme. 
+-It is very similar to the American Scout launch vehicle, but Indian engineers had to depend on their own skills at almost every stage of design and fabrication. 
+-The poly butadiene-based solid propellant used in SLV-3 has posed altitude control problems even in technologically advanced countries.
+-
+-Dr Werner von Braun, the mind behind America's moon missions and the Saturn 5 rocket, had advised ISRO scientists in 1973 not to invest in an independent launch vehicle, because India lacked the necessary industrial and military infrastructure. 
+
+-But our visionaries - Bhabha and Sarabhai forged ahead
+-Can a country the size of India remain content with 'piggy rides' on Russian or American launch vehicles?
+-
+-
+-Finally - first successful launch on 18th July, 1980
+-SLV 3 Launch Video:
+[![SLV 3](https://img.youtube.com/vi/8YIGVM9nH6w/0.jpg)](https://youtu.be/8YIGVM9nH6w?si=kPBv7Ks0C14vNGX5)
+
+-
+-Technically, this was a massive leap
+-ISRO had to design, engineer and build:
+-Large solid rocket motors
+-Guidance and control
+-Stage Separation 
+-Inertial Navigation
+-Telemetry and tracking
+-Heat Shielding
+-Precision manufacturing 
+--
+-images/SLV3EngineeringChallengees.png -> Engineering challenges in SLV3
+-
+-the SLV3 remains one of the most significant milestones
+in Indian aerospace history
+-It wasn't just a rocket; it was the proof of concept that India could master the fundamental 'building blocks' of spaceflight
+-
+-Power of Solid Propulsion: Being entirely solid-fueled meant the SLV3 relied on chemical propellants that are stable and easier to store than liquid fuels
+-But this meant mastering the casting of massive propellant grains 
+-And ensuring a uniform burn to prevent the rocket from exploding or veering off course
+-A 4-Stage Sequence: To reach velocities required for LEO (roughly 7.8 km/s), ISRO needed 4 stages of rocket
+-The design required precise Stage Separation mechanisms
+-If a spent stage failed to jettison or the next failed to ignite at the exact millisecond, the mission would fail
+-Mass vs Payload Efficiency: at 17 tonnes, the SLV3 was a lightweight rocket 
+-Designed to carry the 35 kg Rohini satellite
+-This established the early ISRO philosophy of 'frugal engineering'
+-Maximizing performance from a compact, cost-effective frame
+-
+-The Engineering Leap..
+-Navigation and Guidance Autonomy:
+-Transitioning from sounding rockets to orbital launchers meant ISRO engineers had to 
+develop their own Inertial Navigation Systems (INS)
+-This allowed the rocket to 'know' its position in space with external help (no GPS in those days), using gyroscopes and accelerometers to stay on its pre-programmed flight path
+-
+-Thermal Protection and Aerodynamics:
+-The development of Heat Shielding was a massive hurdle
+-As the rocket accelerates through the dense lower atmosphere, friction generates immense heat
+-Engineering a shield that could protect the satellite payload while remaining light enough to lift required breakthroughs in material science
+-
+-Closed Loop Control Systems:
+-The SLV3 required a sophisticated Guidance and Control System
+-This would manage the rocket's attitude (pitch, yaw, roll)
+-This meant building complex feedback loops with an on-board computer
+-That could adjust the thrust vectoring or pivot the control surfaces (rocket fins) in real-time to counteract atmospheric disturbances
+-
+-The success of the SLV-3 in 1980 essentially provided the "DNA" for every Indian rocket that followed, from the workhorse PSLV to the heavy-lift GSLV Mk III.
+--
+ASLV-PSLV Years
+-
+-The ASLV Era ('87-'94) 'Trial by Fire'
+-
+-ASLV - Augmented Satellite Launch Vehicle
+-Built on the success of the SLV
+-Added 2 'strap-on' boosters to the SLV core to increase the thrust
+-This created a 5-stage, all solid fuel rocket
+-This is a configuration ISRO still uses today in the PSLV and GSLV
+-
+-ASLV was designed to bridge the gap between the tiny SLV and the massive PSLV - planned to come later
+-The goal was to lift 150 kg into LEO
+-
+-Technical challenge: This was the first time ISRO attempted to ignite boosters
+mid-air and manage the complex aerodynamics of a 'strapped on' configuration
+-
+-Heartbreaking Failures
+-1st 2 missions: D1 in '87 and D2 in '88 were high profile failures
+-D1 Failure: Core motor failed to ignite after the strap-ons burnt out
+-D2 Failure: Rocket became unstable and broke apart just 46 seconds into flight
+due to 'control law' issues - the rocket couldn't handle atmospheric turbulence
+-
+-Failures taught ISRO about Aeroelasticity 
+-This is the science and engineering behind how the rocket's structure
+vibrates and bends in flight
+-And the requirement for more robust Closed-Loop Guidance Systems
+-
+images/ASLVD1Launch.jpeg -> ASLV rocket lifts off
+-
+-Height: 23.5m tall rocket
+-Diameter: 1m
+-Mass: 41 tonnes
+-Payload capacity: 150 kg to orbit of 400 km
+-
+-Height to diameter ration of ASLV was very large, which resulted in the vehicle being unstable in flight
+-Compounded by fact that many of the critical events during launch like core ignition and booster separation happed at the Tropopause where the dynamic loads on the launcher are maximum
+-This is a very phase of flight called Max-Q - and you might have heard these being called out during SpaceX launches
+-
+-This aerodynamic characterization was being done in wind tunnel testing
+-At the NAL (National Aeronautics Lab) 1.2m Trisonic Wind Tunnel Facility
+-
+-The 3rd flight, on 20th May 1992, carrying a 106 kg SROSS-C satellite was a partial failure
+-And the 4th flight, on 5th May 1994, carrying the 113 kg SROSS-C2 satellite was finally a success
+---------------
+-PSLV
+-
+-Polar Satellite Launch Vehicles
+-Puts satellites into more useful orbits (like Polar orbits for Earth observation)
+-
+-This led to the development of liquid propulsion
+-
+-The Vikas Engine: This was the turning point
+-ISRO developed the liquid fueled Vikas engine (based on the French Viking technology)
+-
+-Recent movie: Rocketry: The Nambi Effect
+-About the life of ISRO scientist Nambi Narayanan 
+-who was behind the Vikas engine
+-when ISRO was focused on solid fuels, Narayanan recognized that liquid engines were the only way to carry heavy payloads into space
+-was later accused of espionage, and put into prison
+-And cleared by the CBI - who found the charges to be baseless and fabricated by the Kerala police
+-
+-[![Rocketry - movie](https://img.youtube.com/vi/fuaxIN0lqFY/0.jpg)](https://youtu.be/fuaxIN0lqFY?si=4aCAobt-Gbfy_E64)
+-
+-This clip shows Narayanan with a team of ISRO scientists in France,
+working on the Viking engine
+-Through a mix of genius and strategic negotiation, he brought
+back the tech that became the Vikas Engine
+-
+-The Vikas engine remains the workhorse of ISRO today, used in the PSLV and GSLV rockets.
+-It has an incredible record of never failing during a launch
+--
+-This is the technical breakdown of what was happening in that bunker..
+-Qualification for Full Flight Duration:
+-An engine must be tested on the ground for the same amount of time it is expected to burn during an actual launch
+-For the 2nd stage of a rocket like the PSLV, that duration is roughly 150-160 seconds
+-When the timer hit that mark, and the engine was still firing steadily without exploding or losing pressure, the engineers start cheering, because it proved that the engine could survive an entire mission
+-
+-Steady State Pressure and Thrust
+-Chamber Pressure: The Viking/Vikas engine operates at a high chamber pressure (roughly 57 atm or 57 times atmospheric pressure)
+-If the pressure fluctuates wildly, it indicates an unstable combustion, which cna lead to an explosion
+-Thrust Stability: The engine maintained a consistent thrust (approx. 800 kN in vacuum for later versions)
+-Seeing the graph stay flat for the entire duration is the 'holy grail' for a propulsion engineer
+-Thermal Management:
+-The Vikas engine uses regenerative cooling:
+-Fuel is circulated around the engine bell to cool it down before being burnt
+-The Risk: If the cooling system fails, the engine nozzle will literally melt or burn through within seconds
+-By staying 'hot' for several minutes, the engine proved its metallurgical and cooling design was flawless
+--
+-The reason this specific test in France was so emotional was that it validated the technology transfer deal
+-It proved that the Indian team had successfully mastered the complex manufacturing and assembly of the Viking engine
+-Which they later re-christened as Vikas
+------------------------------------------
+the Cryogenic Frontier: GSLV
+
+-While solid and liquid fuels were mastered,
+-Reaching Geostationary Orbit (36,000 km up) for geosynchronous communication satellites like INSAT that requires the satellite to stay above India at all times
+-Requires Cryogenic Engines
+-Which use super-cooled Liquid Oxygen (LOX) and Liquid Hydrogen (LH2)
+-They are cooled to cryogenic temperatures: 
+-Below -253C for LH2 and below -183 for LOX
+-
+-This is one of the toughest technologies to master
+-And after being denied the technology by the US in the 90s
+-India had to develop its own indigenous cryogenic engine
+-
+-This led to the GSLV: Geo-synchronous Satellite Launch Vehicle
+-And the heavy lift LVM3, which now powers
+-India's moon missions (Chandrayaan)
+-And the planned human spaceflight missions (Gaganyaan)
+-
+-The Russian Deal: In 1991, India signed a deal with Russia's Glavkosmos to buy seven cryogenic engines and, crucially, the technology transfer to build them.  
+
+-The US Intervention: The US, citing the Missile Technology Control Regime (MTCR), pressured Russia to cancel the deal, fearing the technology could be used for missiles.  
+
+-The Compromise: Russia eventually supplied the seven engines (the KVD-1) but refused to share the blueprints or technology. This forced India into a 20-year journey to build its own.
+-
+-GSLV Mark I: The "Naughty Boy" (2001–2010)
+-This version used the Russian KVD-1 engines. It earned the nickname "Naughty Boy" because of its highly inconsistent performance.  
+-
+-The Track Record: Out of 6 launches, only 2 were full successes.
+-GSLV-D1 (2001): The first flight was a partial failure. The engine underperformed, and the satellite ended up in a much lower orbit than planned.
+-
+-The Legacy: Even though it was unreliable, it allowed ISRO to start launching the INSAT and GSAT communication satellites from Indian soil, rather than paying hundreds of crores to the Europeans.
+-
+-GSLV Mark II: The Indigenous Pride (2014–Present)
+-This was the turning point. ISRO stopped trying to copy the Russian design and perfected its own CE-7.5 engine.
+-The Breakthrough (2014): The GSLV-D5 mission was a "make or break" moment. Its success proved that India had mastered the "staged combustion cycle"—a complex engineering feat where every gram of fuel is used with extreme efficiency
+-Status: Since 2017, the Mk II has become very reliable, becoming the primary vehicle for India's navigation satellites (NavIC) and South Asia Satellite diplomacy
+-
+-While the Mk II was being perfected, ISRO realized it needed a "Heavy Lift" vehicle that didn't share any DNA with the older GSLVs.
+-
+-Feature           GSLV Mark II                   LVM3 (Mark III)
+Cryo Engine        CE-7.5 (Staged Combustion)     CE-20 (Gas Generator - much more powerful)
+Boosters           4 Liquid Vikas Engines         2 Massive S200 Solids (the largest in India)
+GTO Capacity       2,250 kg                       4,000 kg
+Nickname           The Naughty Boy                The Bahubali
+----
+-The LVM3 has a 100% success rate. 
+-It is the rocket that launched Chandrayaan-2 and Chandrayaan-3
+-It is currently being "human-rated" for the Gaganyaan mission, which will carry Indian astronauts into space.  
+-
+-
+
+-----------------------------------------------
+-Indian pvt space sector has shifted from a 'parts supplier' to ISRO
+TO
+-'Prime Contractor' over the last few years, driven by the 2020 space sector reforms and the establishment of IN-SPACe
+-
+-Pivotal shift in Indian space policy
+-Moved from government-led monopoly to an ecosystem that actively encourages private participation
+-Primary objective was to transform ISRO from 'sole operator'
+-To a body focused on R&D + Deep-Space exploration
+-While opening the commercial market to private entities
+-
+-GoI created IN-SPACe - Indian National Space Promotion and Authorization Centre
+-
+-Acts as a single-window autonomous nodal agency under the Department of Space (DoS)
+-
+-Establishment of IN-SPACe has led to several 'firsts' in the India private sector:
+-Skyroot Aerospace: Launched Vikram-S, India's first privately developed rocket, in 2022 - took 300 seconds to fly to 90 km altitude. 100 km is the Karman line, defined as the edge of space.
+-Currently India's only space-unicorn
+-Agnikul Cosmos: Developed world's first 3D-printed semi-cryogenic engine and established a private launchpad in Sriharikota
+-Pixxel: Indian hyper-spectral satellite company
+
+
+-images/skyrootAerospace.png - shows founders of Skyroot Aerospace against their rocket, having raised 60M at a valuation of 1.1B
+-They are weeks away from the maiden orbital launch of Vikram-1
+-They will use this money to launch Vikram-2, a 1-tonne class vehicle with a cryogenic upper stage
+-
+-Video of Agnikul's 2024 launch:
+[![Watch the video](https://img.youtube.com/vi/RkXlRchE18o/0.jpg)](https://youtu.be/RkXlRchE18o?si=9NZYdkHnpD2G8ss1)
+
+
+-
+-Space Fields: Building its own solid rocket motors and something called an Aerospike Engine
+
+-----------------------------------
+-Space Fields
+https://spacefields.in/
+-Building its own solid state rockets and rocket engines
+-Aerospike Rocket Engine test: 
+
+[![Watch the video](https://img.youtube.com/vi/KUGNnMBzlcQ/0.jpg)](https://youtu.be/KUGNnMBzlcQ?si=u-gDabHqxfRRk7AF&t=180)
+
+-
+-This is at the IISc Propulsion Test facility in Challakere in Chitradurga district
+-
+-Founded in 2021, Raised $6M USD
+-
+-SpaceFields used Hydroxyl-terminated polybutadiene (HTPB) propellant for the engine
+-managed to reach a thrust of 2000 N at a max recorded pressure of 11 bar,
+-generated a total impulse of 54K Newton-second
+-
+-They used a Glass Fiber Reinforced Polymer (GFRP) based thermal insulation developed in-house
+-
+-This is also the first Aerospike rocket engine developed in India
+----
+-The Aerospike Rocket Engine
+-
+-Traditional rocket engines have bell shaped nozzles
+-Through which high pressure gases are released from the nozzle, providing thrust
+-
+-Gases accelerate and expand as they are released through the nozzle
+-At lower altitudes, exhaust is also compressed by surrounding air, requiring a shorter nozzle
+-In the upper atmosphere, at higher altitudes and in space, a longer nozzle is required 
+as the air pressure is reduced or non-existent
+-
+-This is another reason why different rocket engines are required at different altitudes 
+- apart from staging, to throw away the fuel tanks not being used
+-
+-The Aerospike engine does not have a conventional bell shaped nozzle
+-The nozzle is instead a spike shaped structure, which can dynamically adjust the expansion of gases based on altitude
+-
+-The same nozzle and rocket engine can be used at sea level, in the upper atmosphere and at space
+-This allows a theoretical single stage to orbit (SSTO - a dream of Kalam's - who had a vision for an Indian SSTO spaceplane - sort of like an Indian space shuttle)
+-Image: images/ventureStar.png - shows the SSTO aerospike engine powered, planned  successor to the space shuttle
+-
+-Aerospike engine adjusting to different altitude pressures: images/aerospikeDiffAltitudes.png
+-Aerospike nozzle vs Bell Nozzle design and specific impulse at different altitudes: images/aerospikeDiffAltitudes1.png
+------------------------------------
+

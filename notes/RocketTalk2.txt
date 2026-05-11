@@ -1,0 +1,135 @@
+Talk:
+Escape Velocity: The Audacious Guide to Building a Rocket
+-
+-Act 1: The Hook & The Physics (15 mins)
+-
+-Slide 1: The Diwali Rocket
+-Everyone's seen one: a bottle rocket screaming into the November night sky
+-It's a pressure vessel with a nozzle: that's it
+-Controlled burn -> gas expands -> thrust
+-This is a fundamental solid rocket motor
+-Everything we build today is scaled-up version of this
+-
+-Slide 2 - The Tyranny of The Rocket Equation
+-Tsiolkovsky (1903): delta-v = v_e * ln(m_0/m_f)
+-The cruel paradox: to carry fuel, you need more fuel to lift that fuel
+-Going 10X faster doesn't need 10X more fuel - it needs exponentially more
+-Result: a rocket is 85-90% propellant by mass at launch
+-Every gram of payload costs kgs of fuel
+-
+-TODO: Add some material here about how it is relatively easy (small solid fueled rocket, less delta-v) to get to 10 km and even to 40-50 km, but getting to LEO requires a much greater delta-v and a much bigger rocket, with staging. This is what is the difference between an expensive hobby (10K USD) and millions of dollars of government / venture money
+-
+-Slide 3: The Gravity Well and the Stone
+-Throw a stone -> parabolic arc -> hits the ground (could add gravity equation + parabola equation here)
+-Throw it fast enough -> arc matches Earth's curvature -> orbital flight
+-In LEO (400km, above), gravity is still ~90% of surface strength
+-We're not 'above' gravity - we're falling sideways fast enough to miss
+-Magic number: 7.8 km/s horizontally 
+-Visual: Classic Newton's cannon diagram
+-
+-Slide 4: Staging: Throwing Away the Ship
+-Why carry dead weight (empty tanks, spent engines)?
+-Mass fraction is everything: shed dead mass, accelerate the rest
+-Each stage ignites fresh, with a much lighter vehicle to push
+-Saturn V: 3 stages: 111m tall on pad -> 43 tonne payload to Moon
+-Staging is the engineering 'cheat code' that makes orbital flight possible
+-
+-Act 2: The Engineering Challenge (15 min)
+-Slide 5: Solid Vs Liquid: Grenades vs Plumbing
+-Solid rockets: simple, storable, reliable - but once lit, can't be throttled or stopped
+-Eg: Space Shuttle SRBs- 1.2M kg thrust each, burn for 2 mins
+-Liquid Rockets: Higher Performance, Throttleable, Restartable - but complex
+-Eg: SpaceX Merlin: LOX+RP1, sea-level ISP: ~282 seconds vs solid: ~270seconds
+-Introduce the concept of Specific Impulse and why that is a metric for rocket engines
+-Trade-off: Simplicity vs Performance Control
+-
+-Slide 6: The Heart of the Beast: The Turbopump
+-A rocket engine is essentially a giant pump with a small fire attached
+-The turbopump must move tonnes of propellant per second into a small chamber
+-The challenge: pumping cryogenic liquids (-183 deg C LOX) inches from a 3000C combustion chamber
+-Pressure differential: 300+ bar at injector face (1 bar is 0.9 atm pressure - so ~300 atmospheres)
+-Merlin turbopump: ~10,000 HP - the size of a filing cabinet
+-This is why rocket engines take millions of dollars and years to develop
+- 
+-Slide 7: Manufacturing the Shell
+-Early rockets: thick steel
+-Modern approach: friction stir welding - solid state, no melting, stronger joints
+(clip of our welding robot)
+-Shift to carbon fibre composites (Rocket Lab Electron) - cuts mass dramatically
+-Or high strength Aluminium-Lithium alloys (Falcon 9)
+-Trade: Manufacturability, cost, thermal resilience, repairability
+-Talk a  bit about Max-Q and the pressures the rocket has to withstand; show a SpaceX Falcon 9 launch video with Max-Q called out
+-
+-ACT 3: The Story of New Space (20 mins)
+-Slide 8: Vodka, ICBMs and a Spreadsheet on a Plane
+-2001: Elon flies to Moscow to buy refurbished ICBMs - gets laughed out of the room
+-Russians demand $8M per rocket; Elon says no
+-On the flight home: builds a cost-of-materials spreadsheet on laptop
+-Conclusion: We can build this ourselves for less
+-Puts $100M of his own money into SpaceX (from Paypal exit)
+-Falcon1: 3 consecutive failures from Kwajalein atoll - last money, last chance
+-4th launch, 2008: success. NASA contract follows days later.
+-The line between audacity and insanity is a single successful launch
+-
+-Slide 9: The Backyard Pioneer
+-Peter Beck, New Zealand, 2006: no degree, no funding, no runway
+-Builds rocket engines in his garage
+-First funding: ~$300K from a local dotcom millionaire
+-Key insight: Electric pump-fed engine (Rutherford) - eliminates complex turbopump plumbing
+-2009: Atea-1: first private orbital-class rocket from Southern Hemisphere
+-2017: Electron reaches space on maiden flight (by this time, he's raised $75M)
+-Contrast: Space X's top-down 'big rocket' vs Rocket Lab's bottom-up scrappiness
+-Beck didn't ask for permission to be in the space industry: he just did it.
+-(actually, same could be said of Elon)
+-
+-Slide 10: India's Rocket Story:
+-Lineage from German V2-> Soviet R70-> ISRO's early experiments
+-1979: SLV3: India's first satellite launch attempt (partial failure)
+-Solid-fuelled ASLV failures in the 80s teach ISRO hard lessons
+-PSLV (94) the workhorse: 50+ consecutive launches, LEO, moon, Mars missions
+-Today's frontier: Agnikul Cosmos: world's first single-piece 3D printed rocket engine (have to confirm whether this is hype)
+-Built in Chennai, tested at Sriharikota
+-Talk a bit about static fire testing here, show videos 
+-India went from buying foreign rockets -> building its own giant government funded rockets -> privately funded 3D printed rockets in 1 generation
+-
+-Slide 11: Reusability: Stop Throwing Away 747s
+-Old model: $10K / kg to LEO - throw away the rocket every flight
+-Falcon 9 booster landing (2015): moment everything changed
+-Cost drops to $2500-$6000 / kg
+-Analogy: imagine scrapping a Boeing 747 after every flight
+-Starship: fully reusable, both stages: projected: $50-100 / kg to LEO
+-This doesn't just change cost - it changes what's possible
+-Mars missions, Moon missions, Moon and Mars colonies, data centres in space ...
+-
+-Act 3: The Business and the Vision (10 min)
+-
+-Slide 12: The Price of Admission
+-Space X: $100M to reach orbit (Falcon 1, 2008)
+-Rocket Lab: $300K → Atea sounding rocket (2009), $75M → Electron (2017)
+-SPAC era (Chamath) 2020-21: Astra, Virgin Orbit, Relativity Space - hype vs reality
+-Cautionary tales: execution matters more than vision
+-Key insight: Capital efficiency is now the differentiator: not just technical capability
+-Barrier to entry has never been lower, but it's still high
+-
+-Slide 13 — Constellation's Vision (Optional / Audience Dependent)
+
+-Our path: satellites first, launchers second
+-Build revenue and orbital expertise with our EO constellation (TD1)
+-Case for a 3–4 stage solid-fuel smallsat launcher:
+-
+-Simplicity: fewer failure modes
+-Storability: ready-to-launch without complex fueling ops
+-Cost: lower per-unit manufacturing at small scale
+-Market: dedicated rideshare for <50kg payloads
+-
+-The playbook: Rocket Lab's scrappiness, India's manufacturing cost base
+-
+-Slide 14 — Closing: What It Takes
+-Physics sets the rules - you cannot negotiate with Tsiolkovsky
+-Engineering finds the loopholes - staging, materials, reusability
+-Grit pays the tuition: Musks' 3 failures, Beck's garage years, ISRO launching rockets in a firmly 3rd world environment, being the toast of Indian government enterprise
+-The age of New Space is not a moment - it's a permanent shift in who gets to go to space
+-The question isn't whether a new entrant can build a rocket. It's whether they have the audacity to try.
+-----------------------
+
+-
